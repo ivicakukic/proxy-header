@@ -722,6 +722,18 @@ impl fmt::Debug for ProxyHeader<'_> {
     }
 }
 
+impl <'a> From<(Option<ProxiedAddress>, Cow<'a, [u8]>)> for ProxyHeader<'a> {
+    fn from(parts: (Option<ProxiedAddress>, Cow<'a, [u8]>)) -> Self {
+        ProxyHeader(parts.0, parts.1)
+    }
+}
+
+impl <'a> From<ProxyHeader<'a>> for (Option<ProxiedAddress>, Cow<'a, [u8]>) {
+    fn from(header: ProxyHeader<'a>) -> Self {
+        (header.0, header.1)
+    }
+}
+
 #[derive(Debug, PartialEq, Eq)]
 pub enum Error {
     /// The buffer is too short to contain a complete PROXY protocol header
